@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 400px;
+      min-height: 300px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    h1 {
+      font-size: 20px;
+      color: #764ba2;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .analyze-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 15px;
+    }
+    
+    .analyze-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .analyze-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #764ba2;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .results {
+      display: none;
+      margin-top: 15px;
+    }
+    
+    .score-container {
+      margin: 15px 0;
+    }
+    
+    .score-item {
+      margin: 10px 0;
+    }
+    
+    .score-label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    
+    .score-bar {
+      width: 100%;
+      height: 20px;
+      background: #f0f0f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .score-fill {
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+      border-radius: 10px;
+    }
+    
+    .claims-container {
+      margin-top: 20px;
+    }
+    
+    .claim-item {
+      padding: 12px;
+      margin: 10px 0;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border-left: 4px solid #764ba2;
+    }
+    
+    .claim-text {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    
+    .verdict-true {
+      color: #28a745;
+      font-weight: bold;
+    }
+    
+    .verdict-false {
+      color: #dc3545;
+      font-weight: bold;
+    }
+    
+    .verdict-misleading {
+      color: #ffc107;
+      font-weight: bold;
+    }
+    
+    .confidence {
+      color: #666;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+    
+    .evidence {
+      font-size: 13px;
+      color: #555;
+      margin-top: 5px;
+      padding: 8px;
+      background: #e9ecef;
+      border-radius: 4px;
+    }
+    
+    .error-message {
+      color: #dc3545;
+      text-align: center;
+      padding: 10px;
+      display: none;
+    }
+    
+    .misleading-info {
+      margin-top: 15px;
+      padding: 10px;
+      background: #fff3cd;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Fake News Detector</h1>
+    
+    <button id="analyzeBtn" class="analyze-btn">
+      Analyze Current Page
+    </button>
+    
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Analyzing content...</p>
+    </div>
+    
+    <div id="error" class="error-message"></div>
+    
+    <div id="results" class="results">
+      <h3>Analysis Results</h3>
+      
+      <div class="score-container">
+        <div class="score-item">
+          <div class="score-label">Truthfulness Score</div>
+          <div class="score-bar">
+            <div id="truthfulnessScore" class="score-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        
+        <div class="score-item">
+          <div class="score-label">Evidence Quality</div>
+          <div class="score-bar">
+            <div id="evidenceQuality" class="score-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        
+        <div class="score-item">
+          <div class="score-label">Practical Feasibility</div>
+          <div class="score-bar">
+            <div id="feasibilityScore" class="score-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="claimsContainer" class="claims-container"></div>
+      <div id="misleadingContainer" class="misleading-info" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
